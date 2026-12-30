@@ -1,0 +1,127 @@
+customer_id,name,region,segment
+1,Birch Valley Pork,Manitoba,Farm
+2,Long Valley Ag Equipment,Alberta,Dealer
+3,Maple Ridge Pork,Ontario,Farm
+4,Silver Field Farm Supply,Ontario,Dealer
+5,Rolling Field Farms,Ontario,Farm
+6,Cedar Field Hog Farms,Saskatchewan,Farm
+7,Elm Hill Pork,Quebec,Farm
+8,Prairie Lake Colony,US Midwest,Farm
+9,Willow Field Farms,Manitoba,Farm
+10,Birch Hill Farms,Manitoba,Farm
+11,Cedar Lake Pork,Saskatchewan,Farm
+12,Rolling Creek Colony,US Midwest,Farm
+13,Blue Valley Farms,Saskatchewan,Farm
+14,Maple Lake Colony,US Midwest,Farm
+15,Clear Ridge Farm Supply,Quebec,Dealer
+16,Stone Valley Colony,Quebec,Farm
+17,Prairie Valley Colony,Quebec,Farm
+18,Stone Valley Hog Farms,Alberta,Farm
+19,Silver Creek Colony,Manitoba,Farm
+20,Long Hill Farms,Manitoba,Farm
+21,North Valley Barn Systems,Ontario,Dealer
+22,Long Lake Ag Equipment,Quebec,Dealer
+23,Maple Valley Farms,Ontario,Farm
+24,North Field Ag Equipment,US Midwest,Dealer
+25,Stone Valley Farms,Manitoba,Farm
+26,Fox Ridge Pork,US Midwest,Farm
+27,Oak Creek Pork,Ontario,Farm
+28,Long Lake Farm Supply,US Midwest,Dealer
+29,Fox Field Pork,Ontario,Farm
+30,Elm Hill Farms,US Midwest,Farm
+31,Meadow Hill Barn Systems,Quebec,Dealer
+32,Elm Valley Farm Supply,Manitoba,Dealer
+33,Stone Valley Pork,Manitoba,Farm
+34,Cedar Ridge Hog Farms,US Midwest,Farm
+35,Red Lake Farms,Manitoba,Farm
+36,North Creek Hog Farms,Saskatchewan,Farm
+37,North Lake Pork,Manitoba,Farm
+38,Red Ridge Barn Systems,Saskatchewan,Dealer
+39,Pine Lake Colony,Manitoba,Farm
+40,Silver Field Farms,Quebec,Farm
+41,Willow Hill Hog Farms,Ontario,Farm
+42,River Valley Hog Farms,US Midwest,Farm
+43,Red Hill Hog Farms,US Midwest,Farm
+44,Stone Lake Colony,Saskatchewan,Farm
+45,Fox Lake Pork,Ontario,Farm
+46,Red Field Pork,Manitoba,Farm
+47,Fox Field Ag Equipment,Ontario,Dealer
+48,Oak Valley Hog Farms,Saskatchewan,Farm
+49,Prairie Hill Hog Farms,Ontario,Farm
+50,Blue Ridge Colony,US Midwest,Farm
+51,Clear Valley Barn Systems,Quebec,Dealer
+52,Rolling Hill Colony,Saskatchewan,Farm
+53,Maple Field Farm Supply,Quebec,Dealer
+54,Prairie Creek Pork,US Midwest,Farm
+55,Elm Field Pork,Manitoba,Farm
+56,Clear Creek Colony,Ontario,Farm
+57,Sunrise Valley Farms,Manitoba,Farm
+58,River Ridge Farms,Ontario,Farm
+59,Willow Valley Farms,Ontario,Farm
+60,Blue Valley Ag Equipment,Quebec,Dealer
+61,Red Lake Pork,Manitoba,Farm
+62,Rolling Lake Hog Farms,US Midwest,Farm
+63,Maple Creek Farms,Manitoba,Farm
+64,North Field Pork,US Midwest,Farm
+65,Red Field Hog Farms,Saskatchewan,Farm
+66,Elm Creek Farm Supply,US Midwest,Dealer
+67,Oak Ridge Hog Farms,Manitoba,Farm
+68,Cedar Creek Pork,Saskatchewan,Farm
+69,Cedar Valley Hog Farms,US Midwest,Farm
+70,Long Field Hog Farms,Ontario,Farm
+71,Elm Valley Pork,Manitoba,Farm
+72,Meadow Field Ag Equipment,Manitoba,Dealer
+73,Red Lake Farm Supply,Manitoba,Dealer
+74,Long Lake Farms,Ontario,Farm
+75,Meadow Ridge Farm Supply,Ontario,Dealer
+76,Blue Lake Pork,Manitoba,Farm
+77,Maple Ridge Hog Farms,Quebec,Farm
+78,Fox Lake Barn Systems,Ontario,Dealer
+79,Pine Lake Barn Systems,Ontario,Dealer
+80,Meadow Ridge Farms,US Midwest,Farm
+81,Sunrise Lake Hog Farms,Ontario,Farm
+82,Pine Ridge Hog Farms,Manitoba,Farm
+83,Blue Field Ag Equipment,Alberta,Dealer
+84,Willow Hill Farms,Ontario,Farm
+85,Cedar Lake Farms,Quebec,Farm
+86,Maple Valley Barn Systems,Quebec,Dealer
+87,Meadow Hill Hog Farms,Quebec,Farm
+88,Clear Lake Farms,US Midwest,Farm
+89,Meadow Creek Hog Farms,Ontario,Farm
+90,Red Valley Colony,Ontario,Farm
+91,Sunrise Ridge Hog Farms,Quebec,Farm
+92,Sunrise Ridge Farm Supply,Alberta,Dealer
+93,Oak Creek Farm Supply,US Midwest,Dealer
+94,Oak Creek Farms,Alberta,Farm
+95,Prairie Lake Hog Farms,Manitoba,Farm
+96,Rolling Valley Ag Equipment,Ontario,Dealer
+97,Long Field Farms,Quebec,Farm
+98,Prairie Valley Hog Farms,Manitoba,Farm
+99,North Field Farm Supply,Saskatchewan,Dealer
+100,Prairie Valley Farms,Manitoba,Farm
+101,Blue Ridge Pork,Manitoba,Farm
+102,Long Hill Pork,Manitoba,Farm
+103,Birch Hill Pork,Manitoba,Farm
+104,Stone Valley Farm Supply,Manitoba,Dealer
+105,Maple Hill Farm Supply,Saskatchewan,Dealer
+106,Stone Ridge Barn Systems,Manitoba,Dealer
+107,Long Ridge Pork,Manitoba,Farm
+108,Prairie Creek Ag Equipment,Ontario,Dealer
+109,Pine Lake Pork,Alberta,Farm
+110,Pine Valley Hog Farms,Ontario,Farm
+111,Pine Hill Farms,US Midwest,Farm
+112,Clear Hill Pork,Manitoba,Farm
+113,Maple Field Barn Systems,Manitoba,Dealer
+114,Elm Creek Hog Farms,US Midwest,Farm
+115,Blue Ridge Barn Systems,US Midwest,Dealer
+116,Red Hill Barn Systems,Manitoba,Dealer
+117,Rolling Hill Pork,US Midwest,Farm
+118,Oak Hill Farm Supply,Manitoba,Dealer
+119,Fox Creek Farm Supply,Ontario,Dealer
+120,Fox Hill Pork,Saskatchewan,Farm
+121,RED FIELD HOG FARMS,Saskatchewan,Farm
+122,Clear  Creek  Colony.,Ontario,Farm
+123,Birch Hill Farms ,Manitoba,Farm
+124,Stone Valley Hog Farms ,Alberta,Farm
+125,MAPLE FIELD BARN SYSTEMS,Manitoba,Dealer
+126,Stone  Ridge  Barn  Systems.,Manitoba,Dealer

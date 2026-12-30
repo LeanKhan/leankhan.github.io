@@ -1,0 +1,9 @@
+product_id,sku,name,category,unit_cost,list_price,lead_days,reorder_point
+1,HM-100,"Heat mat, single",Heating,62,139,12,390
+2,HM-200,"Heat mat, double",Heating,104,229,14,330
+3,HC-010,Heat mat controller,Heating,88,215,12,130
+4,RH-300,Radiant heater,Heating,131,298,15,110
+5,LT-400,"LED barn light, 4 ft",Lighting,41,96,10,520
+6,LT-020,LED dimmer,Lighting,57,138,10,100
+7,CP-500,Cooling pad,Cooling,142,335,20,70
+8,CU-050,Cooling pump unit,Cooling,236,545,18,34

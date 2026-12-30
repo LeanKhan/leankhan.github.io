@@ -1,0 +1,14 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+ref table KPIs
+ref table 'date'
+ref table customers
+ref table products
+ref table sales_orders
+ref table sales_order_lines
+ref table work_orders
+ref table inventory_daily
+ref table warranty_claims

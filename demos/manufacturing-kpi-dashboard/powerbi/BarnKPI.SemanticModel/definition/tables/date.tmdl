@@ -1,0 +1,21 @@
+table 'date'
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	partition 'date' = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2024, 12, 1), DATE(2026, 12, 31)), "Month", DATE(YEAR([Date]), MONTH([Date]), 1))
