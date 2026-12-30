@@ -1,0 +1,40 @@
+relationship customers_orders
+	fromColumn: sales_orders.customer_id
+	toColumn: customers.customer_id
+
+relationship orders_lines
+	fromColumn: sales_order_lines.order_id
+	toColumn: sales_orders.order_id
+
+relationship products_lines
+	fromColumn: sales_order_lines.product_id
+	toColumn: products.product_id
+
+relationship products_work
+	fromColumn: work_orders.product_id
+	toColumn: products.product_id
+
+relationship products_stock
+	fromColumn: inventory_daily.product_id
+	toColumn: products.product_id
+
+relationship lines_claims
+	fromColumn: warranty_claims.line_id
+	toColumn: sales_order_lines.line_id
+
+relationship date_promised
+	fromColumn: sales_orders.promised_date
+	toColumn: 'date'.Date
+
+relationship date_shipped
+	isActive: false
+	fromColumn: sales_orders.shipped_date
+	toColumn: 'date'.Date
+
+relationship date_finish
+	fromColumn: work_orders.finish_date
+	toColumn: 'date'.Date
+
+relationship date_stock
+	fromColumn: inventory_daily.snapshot_date
+	toColumn: 'date'.Date

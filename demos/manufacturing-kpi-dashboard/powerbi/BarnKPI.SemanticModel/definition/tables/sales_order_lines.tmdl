@@ -1,0 +1,54 @@
+table sales_order_lines
+
+	column line_id
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column order_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column product_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	/// Ship date of the order this line belongs to.
+	column shipped_date = RELATED(sales_orders[shipped_date])
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		summarizeBy: none
+
+	/// True when every unit shipped in that month has had 180 days in use.
+	column full_180_days = NOT ISBLANK(sales_order_lines[shipped_date]) && EOMONTH(sales_order_lines[shipped_date], 0) + 180 <= MAX(inventory_daily[snapshot_date])
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+
+	partition sales_order_lines = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sales_order_lines.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"line_id", Int64.Type}, {"order_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}}, "en-CA")
+				in
+				    Typed

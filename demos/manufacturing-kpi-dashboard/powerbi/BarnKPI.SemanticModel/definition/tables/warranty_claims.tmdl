@@ -1,0 +1,47 @@
+table warranty_claims
+
+	column claim_id
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: claim_id
+
+	column line_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: line_id
+
+	column claim_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: claim_date
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column cost
+		dataType: decimal
+		summarizeBy: none
+		sourceColumn: cost
+
+	/// Counts toward the claim rate.
+	column within_180_days = warranty_claims[claim_date] <= RELATED(sales_order_lines[shipped_date]) + 180 && RELATED(sales_order_lines[full_180_days])
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+
+	partition warranty_claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\warranty_claims.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"claim_id", Int64.Type}, {"line_id", Int64.Type}, {"claim_date", type date}, {"reason", type text}, {"cost", Currency.Type}}, "en-CA")
+				in
+				    Typed

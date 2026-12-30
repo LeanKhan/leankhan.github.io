@@ -1,0 +1,74 @@
+table KPIs
+
+	/// Last day covered by the export.
+	measure 'Data as of' = CALCULATE(MAX(inventory_daily[snapshot_date]), REMOVEFILTERS())
+		formatString: yyyy-mm-dd
+
+	/// Orders with a promised date that has passed. Orders with a date error are left out.
+	measure 'Orders due' =
+			VAR AsOf = [Data as of]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            sales_orders,
+			            sales_orders[date_problem] = "f"
+			                && NOT ISBLANK(sales_orders[promised_date])
+			                && sales_orders[promised_date] <= AsOf
+			        )
+			    )
+		formatString: #,0
+
+	/// Shipped on or before the promised date.
+	measure 'Orders on time' =
+			VAR AsOf = [Data as of]
+			RETURN
+			    COUNTROWS(
+			        FILTER(
+			            sales_orders,
+			            sales_orders[date_problem] = "f"
+			                && NOT ISBLANK(sales_orders[promised_date])
+			                && sales_orders[promised_date] <= AsOf
+			                && NOT ISBLANK(sales_orders[shipped_date])
+			                && sales_orders[shipped_date] <= sales_orders[promised_date]
+			        )
+			    )
+		formatString: #,0
+
+	/// By the month the order was due. A late open order counts as a miss.
+	measure 'On-time delivery' = DIVIDE([Orders on time], [Orders due])
+		formatString: 0.0%
+
+	/// Days when waiting orders needed more than was in stock, added up across products.
+	measure 'Days short' = COUNTROWS(FILTER(inventory_daily, inventory_daily[waiting_qty] > inventory_daily[on_hand])) + 0
+		formatString: #,0
+
+	/// Share of product-days that were short.
+	measure 'Days short %' = DIVIDE([Days short], COUNTROWS(inventory_daily))
+		formatString: 0.0%
+
+	/// Scrapped units divided by all units made, by finish month.
+	measure 'Scrap rate' = CALCULATE(DIVIDE(SUM(work_orders[qty_scrap]), SUM(work_orders[qty_good]) + SUM(work_orders[qty_scrap])), NOT ISBLANK(work_orders[qty_scrap]))
+		formatString: 0.0%
+
+	/// Units from ship months that have had their full 180 days.
+	measure 'Units shipped (180 days)' = CALCULATE(SUM(sales_order_lines[quantity]), sales_order_lines[full_180_days] = TRUE(), USERELATIONSHIP(sales_orders[shipped_date], 'date'[Date]))
+		formatString: #,0
+
+	/// Claims made within 180 days of shipping, by ship month.
+	measure 'Claims (180 days)' = CALCULATE(COUNTROWS(warranty_claims), warranty_claims[within_180_days] = TRUE(), USERELATIONSHIP(sales_orders[shipped_date], 'date'[Date]))
+		formatString: #,0
+
+	/// Recent ship months stay blank until they have had 180 days.
+	measure 'Warranty claim rate' = DIVIDE([Claims (180 days)] + 0, [Units shipped (180 days)])
+		formatString: 0.0%
+
+	column Value
+		dataType: string
+		isHidden
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition KPIs = calculated
+		mode: import
+		source = ROW("Value", "Measures live here")

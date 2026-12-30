@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BarnKPI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5f0c3c0e-6d0b-4b53-9b0a-1f2f6a7d1a01"
+  }
+}

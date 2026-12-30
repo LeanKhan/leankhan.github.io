@@ -1,0 +1,34 @@
+table inventory_daily
+
+	column snapshot_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column product_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column on_hand
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: on_hand
+
+	column waiting_qty
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: waiting_qty
+
+	partition inventory_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\inventory_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"snapshot_date", type date}, {"product_id", Int64.Type}, {"on_hand", Int64.Type}, {"waiting_qty", Int64.Type}}, "en-CA")
+				in
+				    Typed
